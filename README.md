@@ -1,5 +1,4 @@
 # Vampire-Coven-Tracker-ASP.NET-Core-MVC
-
 ## Vampire Coven Tracker
 This is a school project developed using ASP.NET Core MVC and Entity Framework Core. The application allows users to manage a database of vampire covens and their members. It demonstrates fundamental concepts of web development, including CRUD (Create, Read, Update, Delete) operations, data modeling, and database management with an in-memory database.
 
