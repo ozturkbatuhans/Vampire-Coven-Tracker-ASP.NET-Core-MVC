@@ -1,0 +1,39 @@
+﻿@model VampireCovenTracker.Models.Vampire
+
+@{
+    ViewData["Title"] = "Edit Vampire";
+}
+
+<h2>Edit Vampire</h2>
+
+<form asp-action="EditVampire" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="CovenId" />
+
+    <div class="form-group">
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BirthYear"></label>
+        <input asp-for="BirthYear" class="form-control" />
+        <span asp-validation-for="BirthYear" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DateTurned"></label>
+        <input asp-for="DateTurned" class="form-control" type="date" />
+        <span asp-validation-for="DateTurned" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="BloodTypePreference"></label>
+        <select asp-for="BloodTypePreference" class="form-control" asp-items="Html.GetEnumSelectList<BloodTypePreference>()"></select>
+        <span asp-validation-for="BloodTypePreference" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Save Changes</button>
+    <a asp-action="VampiresInCoven" asp-route-covenId="@Model.CovenId" class="btn btn-secondary mt-2">Back</a>
+</form>

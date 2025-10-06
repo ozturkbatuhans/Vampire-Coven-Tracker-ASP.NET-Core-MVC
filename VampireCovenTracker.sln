@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35818.85 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VampireCovenTracker", "VampireCovenTracker\VampireCovenTracker.csproj", "{171FEC2C-3A04-418A-9DB9-ACED540BF136}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{171FEC2C-3A04-418A-9DB9-ACED540BF136}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{171FEC2C-3A04-418A-9DB9-ACED540BF136}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{171FEC2C-3A04-418A-9DB9-ACED540BF136}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{171FEC2C-3A04-418A-9DB9-ACED540BF136}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DECDC491-DB35-4F58-84D7-60919239B018}
+	EndGlobalSection
+EndGlobal

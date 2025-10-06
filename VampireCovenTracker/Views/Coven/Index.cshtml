@@ -1,0 +1,65 @@
+﻿@model List<VampireCovenTracker.Models.Coven>
+
+@{
+    ViewData["Title"] = "Manage Covens";
+}
+
+<h2>Covens</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">Add New Coven</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>City</th>
+            <th>Founded</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var coven in Model)
+        {
+            <tr>
+                <td>@coven.Name</td>
+                <td>@coven.City</td>
+                <td>@coven.Founded.ToShortDateString()</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@coven.Id" class="btn btn-sm btn-warning">Edit</a>
+
+                    
+                    <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal@coven.Id">
+                        Delete
+                    </button>
+
+
+                    <div class="modal fade" id="deleteModal@coven.Id" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+
+                                <form asp-action="Delete" asp-route-id="@coven.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Confirm Delete</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        Are you sure you want to delete <strong>@coven.Name</strong>?
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Back to Home</a>

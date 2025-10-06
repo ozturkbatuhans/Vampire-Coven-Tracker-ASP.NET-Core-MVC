@@ -1,0 +1,31 @@
+﻿@model VampireCovenTracker.Models.Vampire
+@using VampireCovenTracker.Models
+
+<form asp-action="AddVampire" asp-controller="Home" method="post" id="addVampireForm">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="CovenId" /> <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BirthYear" class="form-label"></label>
+        <input asp-for="BirthYear" class="form-control" />
+        <span asp-validation-for="BirthYear" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DateTurned" class="form-label"></label>
+        <input asp-for="DateTurned" class="form-control" type="date" />
+        <span asp-validation-for="DateTurned" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="BloodTypePreference" class="form-label"></label>
+        <select asp-for="BloodTypePreference" asp-items="Html.GetEnumSelectList<BloodTypePreference>()" class="form-select"></select>
+        <span asp-validation-for="BloodTypePreference" class="text-danger"></span>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Add Vampire</button>
+    </div>
+</form>

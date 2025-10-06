@@ -1,0 +1,39 @@
+﻿@model IEnumerable<dynamic> 
+@{
+    ViewData["Title"] = "Coven List";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to Vampire Coven Tracker!</h1>
+    <p>Explore the mysterious world!</p>
+</div>
+
+<hr />
+
+<h2>All Covens</h2>
+
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Coven Name</th>
+            <th>City</th>
+            <th>Number of Vampires</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var coven in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Home" asp-action="VampiresInCoven" asp-route-covenId="@coven.Id">@coven.Name</a>
+                </td>
+                <td>@coven.City</td>
+                <td>@coven.VampireCount</td>
+                <td>
+                    <a href="#" class="btn btn-sm btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

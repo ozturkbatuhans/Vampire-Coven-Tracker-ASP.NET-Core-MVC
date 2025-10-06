@@ -1,0 +1,116 @@
+﻿@model VampireCovenTracker.Models.Coven
+
+@{
+    ViewData["Title"] = $"{Model.Name} Coven Vampires"; //dynamic 
+}
+
+<h1>Vampires in @Model.Name Coven</h1>
+<p>City: @Model.City</p>
+<p>Founded: @Model.Founded.ToShortDateString()</p>
+
+<hr />
+
+<h2>Vampire Members</h2>
+
+@if (Model.Vampires != null && Model.Vampires.Any())
+{
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Full Name</th>
+                <th>Birth Year</th>
+                <th>Date Turned</th>
+                <th>Blood Type Preference</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var vampire in Model.Vampires)
+            {
+                <tr>
+                    <td>@vampire.FullName</td>
+                    <td>@vampire.BirthYear</td>
+                    <td>@vampire.DateTurned.ToShortDateString()</td>
+                    <td>@vampire.BloodTypePreference</td>
+                    <td>
+                        <a asp-action="EditVampire" asp-route-id="@vampire.Id" class="btn btn-sm btn-warning">Edit</a>
+
+                        <form asp-action="DeleteVampire" asp-route-id="@vampire.Id" method="post" style="display:inline-block;" onsubmit="return confirm('Are you sure you want to delete this vampire?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No vampires found in this coven.</p>
+}
+
+<div class="mt-4">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVampireModal"
+            data-coven-id="@Model.Id">
+        Add New Vampire
+    </button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to Coven List</a>
+</div>
+
+<div class="modal fade" id="addVampireModal" tabindex="-1" aria-labelledby="addVampireModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addVampireModalLabel">Add New Vampire to @Model.Name Coven</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="addVampireFormContainer">Loading form...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            
+            $('#addVampireModal').on('show.bs.modal', function (event) {
+                var button = $(event.relatedTarget); 
+                var covenId = button.data('coven-id'); 
+
+                
+                $('#addVampireFormContainer').load('/Home/AddVampire?covenId=' + covenId);
+            });
+
+            
+            $(document).on('submit', '#addVampireForm', function (e) {
+                e.preventDefault(); 
+
+                var form = $(this);
+                $.ajax({
+                    url: form.attr('action'),
+                    type: form.attr('method'),
+                    data: form.serialize(),
+                    success: function (response) {
+
+                var redirectUrl = '@Url.Action("VampiresInCoven", "Home", new { covenId = Model.Id })';
+
+        if (response.includes("Vampire Members") || response.includes("success")) {
+            window.location.href = redirectUrl;
+        }
+
+         else 
+         {
+                           
+                            $('#addVampireFormContainer').html(response);
+                        }
+                    },
+                    error: function () {
+                        alert('An error occurred while adding the vampire.');
+                    }
+                });
+            });
+        });
+    </script>
+}
